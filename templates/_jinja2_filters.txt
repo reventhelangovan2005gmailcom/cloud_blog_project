@@ -1,0 +1,1 @@
+# This file documents that the app uses the |nl2br filter implicitly; no code needed in this small app.

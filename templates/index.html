@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="posts">
+  {% for p in posts %}
+    <article class="post">
+      <h2><a href="{{ url_for('view_post', post_id=p.id) }}">{{p.title}}</a></h2>
+      <p class="meta">{{p.created_at.strftime('%b %d, %Y %H:%M')}}</p>
+      {% if p.image_url %}
+        <img src="{{ p.image_url }}" alt="post image" class="thumb">
+      {% endif %}
+      <p>{{ p.body[:200] }}{% if p.body|length > 200 %}...{% endif %}</p>
+    </article>
+  {% else %}
+    <p>No posts yet — be the first to create one.</p>
+  {% endfor %}
+</section>
+{% endblock %}

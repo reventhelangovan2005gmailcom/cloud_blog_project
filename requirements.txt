@@ -1,0 +1,6 @@
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.3
+boto3==1.30.0
+gunicorn==21.2.0
+python-dotenv==1.0.0
+Flask-Login==0.7.0

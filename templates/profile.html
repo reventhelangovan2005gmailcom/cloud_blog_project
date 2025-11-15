@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center mb-4">{{ user.username }}'s Profile</h1>
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ post.image_url }}" class="card-img-top" alt="Post Image" style="height: 300px; object-fit: cover;">
+            <div class="card-body">
+                <p class="card-text">{{ post.caption or "No caption" }}</p>
+                <small class="text-muted">Posted on {{ post.timestamp.strftime('%Y-%m-%d') }}</small>
+                <br>
+                <span>{{ post.likes|length }} likes</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% if posts|length == 0 %}
+<p class="text-center">No posts yet.</p>
+{% endif %}
+{% endblock %}

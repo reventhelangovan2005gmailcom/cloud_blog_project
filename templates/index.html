@@ -1,17 +1,24 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
-<section class="posts">
-  {% for p in posts %}
-    <article class="post">
-      <h2><a href="{{ url_for('view_post', post_id=p.id) }}">{{p.title}}</a></h2>
-      <p class="meta">{{p.created_at.strftime('%b %d, %Y %H:%M')}}</p>
-      {% if p.image_url %}
-        <img src="{{ p.image_url }}" alt="post image" class="thumb">
-      {% endif %}
-      <p>{{ p.body[:200] }}{% if p.body|length > 200 %}...{% endif %}</p>
-    </article>
-  {% else %}
-    <p>No posts yet — be the first to create one.</p>
-  {% endfor %}
-</section>
+<h1 class="text-center mb-4">Feed</h1>
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ post.image_url }}" class="card-img-top" alt="Post Image" style="height: 300px; object-fit: cover;">
+            <div class="card-body">
+                <p class="card-text">{{ post.caption or "No caption" }}</p>
+                <small class="text-muted">By <a href="/profile/{{ post.author.id }}">{{ post.author.username }}</a></small>
+                <br>
+                <form action="/like/{{ post.id }}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-primary btn-sm mt-2">
+                        {% if current_user in post.likes|map(attribute='user_id') %}Unlike{% else %}Like{% endif %}
+                    </button>
+                </form>
+                <span class="ms-2">{{ post.likes|length }} likes</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
 {% endblock %}

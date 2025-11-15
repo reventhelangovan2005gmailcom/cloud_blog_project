@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Upload a New Post</h2>
+<form method="post" enctype="multipart/form-data" class="w-50 mx-auto">
+    <div class="mb-3">
+        <label for="image" class="form-label">Select Image:</label>
+        <input type="file" name="image" id="image" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label for="caption" class="form-label">Caption:</label>
+        <textarea name="caption" id="caption" class="form-control" rows="3" placeholder="Add a caption..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Upload Post</button>
+</form>
+{% endblock %}
